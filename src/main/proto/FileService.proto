@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_outer_classname = "FileServiceProto";
+package org.jetbrains.kotlin.server;
+
+import "google/protobuf/any.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+service FileService {
+  rpc Communicate (stream FileChunkProto) returns (stream FileChunkProto) {}
+}
+
+message FileChunkProto {
+  string file_path = 1;
+  bytes content = 3;
+  bool is_last = 5;
+}
